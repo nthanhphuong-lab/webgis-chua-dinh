@@ -1,0 +1,19 @@
+WEBGIS V3.4.1 - VIỆT HÓA NỀN BẢN ĐỒ
+
+File thay đổi so với V3.4:
+- script.js
+
+Nội dung cập nhật:
+- OpenStreetMap được đặt làm nền mặc định.
+- Việt hóa tên các nền bản đồ:
+  + Bản đồ tiêu chuẩn
+  + Bản đồ sáng
+  + Bản đồ giao thông
+  + Bản đồ nền xám
+  + Ảnh vệ tinh
+- Tự chuyển lựa chọn đã lưu từ tên tiếng Anh của V3.4 sang tên tiếng Việt.
+- Giữ nguyên toàn bộ marker, popup, bộ lọc, Tour hành hương và Tuyến du lịch liên kết vùng.
+
+Cập nhật nhanh:
+1. Ghi đè file script.js lên website.
+2. Nhấn Ctrl + F5 để tải lại mã mới.

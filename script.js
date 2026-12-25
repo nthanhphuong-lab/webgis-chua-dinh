@@ -2,6 +2,7 @@ let loai = [], toc = [], phuongxa = [], loaicoso = [];
 let dataFeatures = [];
 let map, markersLayer;
 let tongquatData = [];
+let mediaData = { locations: {} };
 let presetTours = [];
 let originalPresetTours = [];
 let tourManagerDraftPoints = [];
@@ -26,9 +27,10 @@ Promise.all([
   fetch('loaicoso.json').then(r => r.json()),
   fetch('data.geojson').then(r => r.json()),
   fetch('tongquat.json').then(r => r.json()),
-  fetch('tours.json').then(r => r.ok ? r.json() : [])
+  fetch('tours.json').then(r => r.ok ? r.json() : []),
+  fetch('media.json').then(r => r.ok ? r.json() : { locations: {} }).catch(() => ({ locations: {} }))
 ])
-.then(([l, t, px, cs, geo, tq, tours]) => {
+.then(([l, t, px, cs, geo, tq, tours, media]) => {
   loai = l;
   toc = t;
   phuongxa = px;
@@ -37,6 +39,7 @@ Promise.all([
   tongquatData = Array.isArray(tq) ? tq : [];
   presetTours = Array.isArray(tours) ? tours : [];
   originalPresetTours = JSON.parse(JSON.stringify(presetTours));
+  mediaData = media || { locations: {} };
   applySavedTourOverrides();
 
   initMap();
@@ -351,6 +354,7 @@ function showDetail(ma) {
       <h3>🏛 Kiến trúc</h3><p>Đang cập nhật...</p>
       <h3>🎉 Lễ hội</h3><p>Đang cập nhật...</p>
       <h3>🛠 Bảo tồn</h3><p>Đang cập nhật...</p>
+      ${renderMediaSection(ma)}
     `);
     return;
   }
@@ -397,9 +401,41 @@ function showDetail(ma) {
     <p><b>Công tác:</b> ${valueOrUpdate(item.BaoTon?.CongTac)}</p>
     ${links.length ? `<hr>${links.join(" | ")}` : ""}
     <hr><p>${valueOrUpdate(item.ThongTinKhac)}</p>
+    ${renderMediaSection(ma)}
   `;
 
   showModal(html);
+}
+
+
+/* =========================================================
+   V3.5 — THƯ VIỆN TƯ LIỆU GOOGLE DRIVE
+   Giai đoạn 1: hiển thị danh mục và mở thư mục Drive.
+   Nhúng file trực tiếp/3D sẽ bật khi có File ID và GLB URL.
+   ========================================================= */
+function renderMediaSection(ma) {
+  const loc = mediaData?.locations?.[String(ma)];
+  if (!loc) return "";
+
+  const folderUrl = /^https:\/\/drive\.google\.com\/drive\/folders\/[A-Za-z0-9_-]+$/i.test(String(loc.driveFolderUrl || ""))
+    ? loc.driveFolderUrl : "";
+  const fileRows = (loc.files || []).map(file => {
+    const typeLabel = file.type === "blend" ? "Mô hình Blender gốc"
+      : file.type === "video" ? "Video khảo sát" : file.type === "image" ? "Ảnh khảo sát" : "Tư liệu";
+    const icon = file.type === "blend" ? "🧊" : file.type === "video" ? "🎬" : "🖼️";
+    return `<li class="media-file-row"><span>${icon} <b>${escapeHtml(file.name || "Tư liệu")}</b></span><small>${escapeHtml(typeLabel)}${file.size ? " · " + escapeHtml(file.size) : ""}</small></li>`;
+  }).join("");
+
+  return `
+    <section class="webgis-media-section">
+      <h3>📚 Tư liệu khảo sát và mô hình 3D</h3>
+      <p class="media-intro">Bộ tư liệu được quản lý theo từng cơ sở thờ tự. Chọn thư mục Drive để xem hoặc tải ảnh, video và mô hình gốc.</p>
+      ${fileRows ? `<ul class="media-file-list">${fileRows}</ul>` : `<p>Chưa có danh mục tư liệu.</p>`}
+      <div class="media-actions">
+        ${folderUrl ? `<a class="media-drive-button" href="${folderUrl}" target="_blank" rel="noopener noreferrer">📂 Mở thư mục tư liệu Google Drive</a>` : `<span class="media-pending">Chưa có đường dẫn thư mục Drive.</span>`}
+      </div>
+      <p class="media-status">Ảnh/video nhúng trực tiếp và trình xem 3D sẽ được kích hoạt sau khi có liên kết từng tệp và bản mô hình GLB. File Blender gốc được giữ nguyên làm tư liệu nghiên cứu.</p>
+    </section>`;
 }
 
 function showModal(html) {

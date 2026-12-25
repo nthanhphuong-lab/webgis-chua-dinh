@@ -1,0 +1,30 @@
+WEBGIS V3.5 – TÍCH HỢP DANH MỤC TƯ LIỆU GOOGLE DRIVE
+====================================================
+
+Nền phát triển: V3.4.1
+Thay đổi trong gói này:
+- Thêm media.json quản lý tư liệu theo mã Ma.
+- Tích hợp khối “Tư liệu khảo sát và mô hình 3D” vào cửa sổ chi tiết cơ sở.
+- Hiển thị danh sách file ảnh, video, Blender đã được ghi nhận từ ảnh chụp Drive.
+- Có nút mở đúng thư mục Google Drive của H01–H05.
+- Không thay đổi data.geojson, tongquat.json, tours.json và logic bản đồ/chỉ đường/tour.
+
+LƯU Ý QUAN TRỌNG:
+- Hiện mới có ID thư mục, chưa có ID riêng từng file. Vì vậy bản này mở thư mục Drive,
+  chưa nhúng trực tiếp video/ảnh.
+- File .blend chưa thể chạy trực tiếp trong trình duyệt. Cần export sang .glb rồi mới
+  tích hợp Three.js/GLTFLoader.
+- Quyền “public” phải được kiểm tra bằng cửa sổ ẩn danh; ảnh chụp có biểu tượng chia sẻ
+  không chứng minh mọi người đều có quyền xem.
+- Không xóa hoặc ghi đè file Blender gốc.
+- V3.4.1 vẫn được giữ riêng làm bản dự phòng.
+
+CÁCH CẬP NHẬT:
+1. Giải nén gói này.
+2. Upload toàn bộ nội dung thư mục webgis-chua-dinh-main lên GitHub Pages,
+   ghi đè đúng các file cũ (giữ nguyên tên và cấu trúc).
+3. Đảm bảo media.json nằm cùng cấp index.html và script.js.
+4. Mở website, chọn H01–H05 và thử nút “Mở thư mục tư liệu Google Drive”.
+
+ĐỂ HOÀN THIỆN PHÁT VIDEO/ẢNH/3D:
+Cần ID hoặc link chia sẻ trực tiếp từng file PNG/MP4 và bản GLB đã xuất từ Blender.

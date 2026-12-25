@@ -1,0 +1,16 @@
+WEBGIS V3.3 — QUẢN LÝ TUYẾN DU LỊCH LIÊN KẾT VÙNG
+
+File thay đổi so với V3.2 marker đỏ:
+- index.html
+- script.js
+- style.css
+
+Cách dùng:
+1. Mở Tour hành hương.
+2. Chọn một chặng rồi bấm “Quản lý địa điểm trong chặng”.
+3. Tick các địa điểm lấy từ data.geojson.
+4. Sắp xếp bằng nút lên/xuống.
+5. Bấm “Lưu tạm và áp dụng” để thử ngay trên trình duyệt.
+6. Bấm “Xuất tours.json”, sau đó upload file tours.json vừa tải về để ghi đè trên GitHub.
+
+Lưu ý: GitHub Pages là web tĩnh nên trình duyệt không thể tự ghi trực tiếp vào file trên GitHub.

@@ -1,0 +1,192 @@
+{
+  "_meta": {
+    "version": "1.1",
+    "visibility": "public_requested_verify_permissions",
+    "driveRootId": "1nLmSHTRDZshwekEt4X09tAI2byiIF-ne",
+    "driveRootUrl": "https://drive.google.com/drive/folders/1nLmSHTRDZshwekEt4X09tAI2byiIF-ne",
+    "note": "Folder links and file names transcribed from user screenshots. Direct file IDs are not present; direct image/video embeds and GLB viewer remain disabled until individual file IDs and converted GLB URLs are supplied. Folder links are functional.",
+    "integration": "v3.5-stage-1"
+  },
+  "locations": {
+    "H01": {
+      "displayName": "Miếu Quan Thánh Đế Quân",
+      "driveFolderName": "01_1.1 Quan Thanh De Quan",
+      "driveFolderId": "1UmB-YRmdxakm1e5yUTCEn8vKCSn2r-3V",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1UmB-YRmdxakm1e5yUTCEn8vKCSn2r-3V",
+      "files": [
+        {
+          "name": "s1.blend",
+          "type": "blend",
+          "size": "173.4 MB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        },
+        {
+          "name": "cổng số 1.mp4",
+          "type": "video",
+          "size": "11.2 MB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        },
+        {
+          "name": "Screenshot 2026-12-22 224412.png",
+          "type": "image",
+          "size": "378 KB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        }
+      ],
+      "images": [],
+      "videos": [],
+      "models3D": [],
+      "status": "folder_link_ready_individual_file_ids_pending_glb_pending"
+    },
+    "H02": {
+      "displayName": "Di Tích Lịch Sử Lăng Mộ Hội Đồng Suông",
+      "driveFolderName": "02_9.8 Di Tich Lich Su Lang Mo Hoi Dong Suong",
+      "driveFolderId": "12vo2kkepMI0xjC8MwZYWZkfTCUWle5HA",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/12vo2kkepMI0xjC8MwZYWZkfTCUWle5HA",
+      "files": [
+        {
+          "name": "s2.blend",
+          "type": "blend",
+          "size": "143.5 MB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        },
+        {
+          "name": "cổng số 2.mp4",
+          "type": "video",
+          "size": "14.6 MB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        },
+        {
+          "name": "Screenshot 2026-12-22 211754.png",
+          "type": "image",
+          "size": "246 KB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        }
+      ],
+      "images": [],
+      "videos": [],
+      "models3D": [],
+      "status": "folder_link_ready_individual_file_ids_pending_glb_pending"
+    },
+    "H03": {
+      "displayName": "Thiên Hậu Thánh Mẫu",
+      "driveFolderName": "03_2.2 Thien Hau Thanh Mau",
+      "driveFolderId": "1qfMbFfXLkINlg2sG7H0MR5RgGCE5RpSx",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1qfMbFfXLkINlg2sG7H0MR5RgGCE5RpSx",
+      "files": [
+        {
+          "name": "s3.blend",
+          "type": "blend",
+          "size": "31.7 MB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        },
+        {
+          "name": "cổng số 3.mp4",
+          "type": "video",
+          "size": "19.8 MB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        },
+        {
+          "name": "Screenshot 2026-12-22 213628.png",
+          "type": "image",
+          "size": "221 KB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        }
+      ],
+      "images": [],
+      "videos": [],
+      "models3D": [],
+      "status": "folder_link_ready_individual_file_ids_pending_glb_pending"
+    },
+    "H04": {
+      "displayName": "Miếu Bà Mã Châu",
+      "driveFolderName": "04_17.2 Mieu Ba Ma Chau",
+      "driveFolderId": "1F_iLWOy7VLrytX7d6eSWN8bfVjxSIQJu",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1F_iLWOy7VLrytX7d6eSWN8bfVjxSIQJu",
+      "files": [
+        {
+          "name": "s4.blend",
+          "type": "blend",
+          "size": "138 MB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        },
+        {
+          "name": "cổng số 4.mp4",
+          "type": "video",
+          "size": "13.9 MB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        },
+        {
+          "name": "Screenshot 2026-12-22 212239.png",
+          "type": "image",
+          "size": "451 KB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        }
+      ],
+      "images": [],
+      "videos": [],
+      "models3D": [],
+      "status": "folder_link_ready_individual_file_ids_pending_glb_pending"
+    },
+    "H05": {
+      "displayName": "Vệ Thủy Miếu",
+      "driveFolderName": "05_2.5 Ve Thuy Mieu",
+      "driveFolderId": "1gM-vGTkOCyrLTGmNfO3ovO07tA3_Bf-9",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1gM-vGTkOCyrLTGmNfO3ovO07tA3_Bf-9",
+      "files": [
+        {
+          "name": "s5.blend",
+          "type": "blend",
+          "size": "21.5 MB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        },
+        {
+          "name": "cổng số 5.mp4",
+          "type": "video",
+          "size": "29.4 MB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        },
+        {
+          "name": "Screenshot 2026-12-22 214603.png",
+          "type": "image",
+          "size": "211 KB",
+          "fileId": null,
+          "previewUrl": null,
+          "status": "listed_from_screenshot_not_directly_linked"
+        }
+      ],
+      "images": [],
+      "videos": [],
+      "models3D": [],
+      "status": "folder_link_ready_individual_file_ids_pending_glb_pending"
+    }
+  }
+}

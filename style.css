@@ -567,3 +567,36 @@ body {
     font-size: 13px;
   }
 }
+
+
+/* ===== V3.5: THƯ VIỆN TƯ LIỆU THEO CƠ SỞ ===== */
+.webgis-media-section {
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid #d8e2ec;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.webgis-media-section h3 { margin-top: 0; color: #173b5e; }
+.media-intro, .media-status { color: #526273; font-size: 13px; line-height: 1.55; }
+.media-file-list { list-style: none; padding: 0; margin: 12px 0; }
+.media-file-row {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; padding: 10px 0; border-bottom: 1px solid #e3e9ef;
+  flex-wrap: wrap;
+}
+.media-file-row small { color: #687789; }
+.media-actions { margin: 14px 0 8px; }
+.media-drive-button {
+  display: inline-block; padding: 10px 14px; border-radius: 7px;
+  background: #1769aa; color: #fff !important; text-decoration: none;
+  font-weight: 600;
+}
+.media-drive-button:hover { background: #105486; }
+.media-status { margin-bottom: 0; font-style: italic; }
+@media (max-width: 700px) {
+  .modal-content { width: 92%; margin: 4% auto; padding: 14px; }
+  .media-file-row { display: block; }
+  .media-file-row small { display: block; margin: 4px 0 0 26px; }
+  .media-drive-button { display: block; text-align: center; }
+}

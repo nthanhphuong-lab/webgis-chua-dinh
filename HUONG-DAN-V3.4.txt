@@ -1,0 +1,21 @@
+WEBGIS V3.4 - BỘ CHUYỂN ĐỔI NỀN BẢN ĐỒ
+
+File thay đổi so với V3.3:
+- script.js
+- style.css
+
+Chức năng mới:
+1. Carto Positron làm nền mặc định, dùng phiên bản ít nhãn để hạn chế nhãn đa ngôn ngữ trên Biển Đông.
+2. Có thể chuyển nhanh giữa:
+   - Carto Positron
+   - OpenStreetMap
+   - Esri World Street
+   - Esri Light Gray
+   - Esri Satellite
+3. Trình duyệt ghi nhớ nền đã chọn bằng localStorage.
+4. Giữ nguyên toàn bộ marker cơ sở thờ tự, popup, bộ lọc, Tour hành hương và ghim đỏ đánh số.
+
+Cập nhật nhanh lên hosting/GitHub:
+- Ghi đè script.js
+- Ghi đè style.css
+- Nhấn Ctrl + F5 sau khi website cập nhật.
