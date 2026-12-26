@@ -420,21 +420,39 @@ function renderMediaSection(ma) {
   const folderUrl = /^https:\/\/drive\.google\.com\/drive\/folders\/[A-Za-z0-9_-]+$/i.test(String(loc.driveFolderUrl || ""))
     ? loc.driveFolderUrl : "";
   const fileRows = (loc.files || []).map(file => {
-    const typeLabel = file.type === "blend" ? "Mô hình Blender gốc"
+    const typeLabel = file.type === "glb" ? "Mô hình 3D xem trên WebGIS"
+      : file.type === "blend" ? "Mô hình Blender gốc"
       : file.type === "video" ? "Video khảo sát" : file.type === "image" ? "Ảnh khảo sát" : "Tư liệu";
-    const icon = file.type === "blend" ? "🧊" : file.type === "video" ? "🎬" : "🖼️";
-    return `<li class="media-file-row"><span>${icon} <b>${escapeHtml(file.name || "Tư liệu")}</b></span><small>${escapeHtml(typeLabel)}${file.size ? " · " + escapeHtml(file.size) : ""}</small></li>`;
+    const icon = file.type === "glb" || file.type === "blend" ? "🧊" : file.type === "video" ? "🎬" : "🖼️";
+    const link = file.openUrl ? `<a href="${safeUrl(file.openUrl)}" target="_blank" rel="noopener noreferrer">Mở tệp</a>` : "";
+    return `<li class="media-file-row"><span>${icon} <b>${escapeHtml(file.name || "Tư liệu")}</b></span><small>${escapeHtml(typeLabel)}${file.size ? " · " + escapeHtml(file.size) : ""} ${link}</small></li>`;
   }).join("");
+
+  const model = (loc.models3D || []).find(m => m.format === "glb" && m.modelUrl);
+  const modelViewer = model ? `
+    <div class="media-3d-viewer-wrap">
+      <h4>🧊 Mô hình 3D tương tác</h4>
+      <model-viewer src="${safeUrl(model.modelUrl)}" alt="${escapeHtml(loc.displayName || "Mô hình 3D di tích")}" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1" exposure="1" environment-image="neutral" loading="lazy" reveal="interaction">
+        <div slot="poster" class="media-3d-poster">Đang tải mô hình 3D… Nếu không hiển thị, hãy mở tệp GLB trên Google Drive.</div>
+      </model-viewer>
+      <p class="media-3d-help">Kéo chuột hoặc vuốt để xoay; cuộn hoặc chụm hai ngón tay để phóng to/thu nhỏ.</p>
+      <p><a href="${safeUrl(model.openUrl || model.modelUrl)}" target="_blank" rel="noopener noreferrer">Mở/tải mô hình GLB trên Google Drive</a></p>
+    </div>` : "";
 
   return `
     <section class="webgis-media-section">
       <h3>📚 Tư liệu khảo sát và mô hình 3D</h3>
-      <p class="media-intro">Bộ tư liệu được quản lý theo từng cơ sở thờ tự. Chọn thư mục Drive để xem hoặc tải ảnh, video và mô hình gốc.</p>
+      <p class="media-intro">Tư liệu khảo sát được quản lý theo từng cơ sở thờ tự; mô hình GLB có thể xoay và phóng to trực tiếp khi tệp được chia sẻ công khai.</p>
       ${fileRows ? `<ul class="media-file-list">${fileRows}</ul>` : `<p>Chưa có danh mục tư liệu.</p>`}
+      ${modelViewer}
+      <div class="media-embed-list">
+        ${(loc.images || []).map(img => img.previewUrl ? `<figure class="media-figure"><img loading="lazy" src="${safeUrl(img.previewUrl)}" alt="${escapeHtml(img.name || "Ảnh tư liệu")}"><figcaption>${escapeHtml(img.name || "Ảnh tư liệu")} · <a href="${safeUrl(img.openUrl || img.previewUrl)}" target="_blank" rel="noopener noreferrer">Mở ảnh gốc</a></figcaption></figure>` : "").join("")}
+        ${(loc.videos || []).map(video => video.previewUrl ? `<div class="media-video"><h4>🎬 ${escapeHtml(video.name || "Video khảo sát")}</h4><iframe loading="lazy" src="${safeUrl(video.previewUrl)}" allow="autoplay; encrypted-media" allowfullscreen title="${escapeHtml(video.name || "Video khảo sát")}"></iframe><p><a href="${safeUrl(video.openUrl || video.previewUrl)}" target="_blank" rel="noopener noreferrer">Mở video trên Google Drive</a></p></div>` : "").join("")}
+      </div>
       <div class="media-actions">
         ${folderUrl ? `<a class="media-drive-button" href="${folderUrl}" target="_blank" rel="noopener noreferrer">📂 Mở thư mục tư liệu Google Drive</a>` : `<span class="media-pending">Chưa có đường dẫn thư mục Drive.</span>`}
       </div>
-      <p class="media-status">Ảnh/video nhúng trực tiếp và trình xem 3D sẽ được kích hoạt sau khi có liên kết từng tệp và bản mô hình GLB. File Blender gốc được giữ nguyên làm tư liệu nghiên cứu.</p>
+      <p class="media-status">File Blender gốc vẫn được lưu trên Google Drive làm tư liệu nghiên cứu; WebGIS sử dụng bản GLB để hiển thị 3D.</p>
     </section>`;
 }
 

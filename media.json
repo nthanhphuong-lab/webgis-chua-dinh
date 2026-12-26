@@ -1,11 +1,10 @@
 {
   "_meta": {
-    "version": "1.1",
+    "version": "1.4",
     "visibility": "public_requested_verify_permissions",
     "driveRootId": "1nLmSHTRDZshwekEt4X09tAI2byiIF-ne",
     "driveRootUrl": "https://drive.google.com/drive/folders/1nLmSHTRDZshwekEt4X09tAI2byiIF-ne",
-    "note": "Folder links and file names transcribed from user screenshots. Direct file IDs are not present; direct image/video embeds and GLB viewer remain disabled until individual file IDs and converted GLB URLs are supplied. Folder links are functional.",
-    "integration": "v3.5-stage-1"
+    "note": "H01 GLB, image and video file links received. GLB viewer uses model-viewer; Google Drive public access and browser loading must be tested."
   },
   "locations": {
     "H01": {
@@ -15,34 +14,60 @@
       "driveFolderUrl": "https://drive.google.com/drive/folders/1UmB-YRmdxakm1e5yUTCEn8vKCSn2r-3V",
       "files": [
         {
-          "name": "s1.blend",
-          "type": "blend",
-          "size": "173.4 MB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
-        },
-        {
           "name": "cổng số 1.mp4",
           "type": "video",
           "size": "11.2 MB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "fileId": "1WXIPnc2PoF4Ri3XoKVu80ECX3YW7o3hQ",
+          "previewUrl": "https://drive.google.com/file/d/1WXIPnc2PoF4Ri3XoKVu80ECX3YW7o3hQ/preview",
+          "openUrl": "https://drive.google.com/file/d/1WXIPnc2PoF4Ri3XoKVu80ECX3YW7o3hQ/view",
+          "status": "link_received_public_access_not_yet_verified"
+        },
+        {
+          "name": "s1.glb",
+          "type": "glb",
+          "size": "169.4 MB",
+          "fileId": "1QS9vS6kg2LlBtr1LL9ih1jn8-dmvJbHd",
+          "openUrl": "https://drive.google.com/file/d/1QS9vS6kg2LlBtr1LL9ih1jn8-dmvJbHd/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1QS9vS6kg2LlBtr1LL9ih1jn8-dmvJbHd",
+          "status": "glb_link_received_public_access_unverified"
         },
         {
           "name": "Screenshot 2026-12-22 224412.png",
           "type": "image",
           "size": "378 KB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "fileId": "1xSwPFGOdO9rQhYNXVe9tMlbuFpQVKR-C",
+          "previewUrl": "https://drive.google.com/uc?export=view&id=1xSwPFGOdO9rQhYNXVe9tMlbuFpQVKR-C",
+          "openUrl": "https://drive.google.com/file/d/1xSwPFGOdO9rQhYNXVe9tMlbuFpQVKR-C/view",
+          "status": "link_received_public_access_not_yet_verified"
         }
       ],
-      "images": [],
-      "videos": [],
-      "models3D": [],
-      "status": "folder_link_ready_individual_file_ids_pending_glb_pending"
+      "images": [
+        {
+          "name": "Screenshot 2026-12-22 224412.png",
+          "fileId": "1xSwPFGOdO9rQhYNXVe9tMlbuFpQVKR-C",
+          "previewUrl": "https://drive.google.com/uc?export=view&id=1xSwPFGOdO9rQhYNXVe9tMlbuFpQVKR-C",
+          "openUrl": "https://drive.google.com/file/d/1xSwPFGOdO9rQhYNXVe9tMlbuFpQVKR-C/view"
+        }
+      ],
+      "videos": [
+        {
+          "name": "cổng số 1.mp4",
+          "fileId": "1WXIPnc2PoF4Ri3XoKVu80ECX3YW7o3hQ",
+          "previewUrl": "https://drive.google.com/file/d/1WXIPnc2PoF4Ri3XoKVu80ECX3YW7o3hQ/preview",
+          "openUrl": "https://drive.google.com/file/d/1WXIPnc2PoF4Ri3XoKVu80ECX3YW7o3hQ/view"
+        }
+      ],
+      "models3D": [
+        {
+          "name": "s1.glb",
+          "format": "glb",
+          "fileId": "1QS9vS6kg2LlBtr1LL9ih1jn8-dmvJbHd",
+          "openUrl": "https://drive.google.com/file/d/1QS9vS6kg2LlBtr1LL9ih1jn8-dmvJbHd/view",
+          "modelUrl": "https://drive.google.com/uc?export=download&id=1QS9vS6kg2LlBtr1LL9ih1jn8-dmvJbHd",
+          "viewerStatus": "ready_to_load_after_drive_permission_check"
+        }
+      ],
+      "status": "H01_glb_image_video_links_received_public_access_unverified"
     },
     "H02": {
       "displayName": "Di Tích Lịch Sử Lăng Mộ Hội Đồng Suông",
@@ -53,32 +78,23 @@
         {
           "name": "s2.blend",
           "type": "blend",
-          "size": "143.5 MB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "143.5 MB"
         },
         {
           "name": "cổng số 2.mp4",
           "type": "video",
-          "size": "14.6 MB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "14.6 MB"
         },
         {
           "name": "Screenshot 2026-12-22 211754.png",
           "type": "image",
-          "size": "246 KB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "246 KB"
         }
       ],
       "images": [],
       "videos": [],
       "models3D": [],
-      "status": "folder_link_ready_individual_file_ids_pending_glb_pending"
+      "status": "folder_verified_file_ids_pending_glb_pending"
     },
     "H03": {
       "displayName": "Thiên Hậu Thánh Mẫu",
@@ -89,32 +105,23 @@
         {
           "name": "s3.blend",
           "type": "blend",
-          "size": "31.7 MB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "31.7 MB"
         },
         {
           "name": "cổng số 3.mp4",
           "type": "video",
-          "size": "19.8 MB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "19.8 MB"
         },
         {
           "name": "Screenshot 2026-12-22 213628.png",
           "type": "image",
-          "size": "221 KB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "221 KB"
         }
       ],
       "images": [],
       "videos": [],
       "models3D": [],
-      "status": "folder_link_ready_individual_file_ids_pending_glb_pending"
+      "status": "folder_verified_file_ids_pending_glb_pending"
     },
     "H04": {
       "displayName": "Miếu Bà Mã Châu",
@@ -125,32 +132,23 @@
         {
           "name": "s4.blend",
           "type": "blend",
-          "size": "138 MB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "138 MB"
         },
         {
           "name": "cổng số 4.mp4",
           "type": "video",
-          "size": "13.9 MB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "13.9 MB"
         },
         {
           "name": "Screenshot 2026-12-22 212239.png",
           "type": "image",
-          "size": "451 KB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "451 KB"
         }
       ],
       "images": [],
       "videos": [],
       "models3D": [],
-      "status": "folder_link_ready_individual_file_ids_pending_glb_pending"
+      "status": "folder_verified_file_ids_pending_glb_pending"
     },
     "H05": {
       "displayName": "Vệ Thủy Miếu",
@@ -161,32 +159,23 @@
         {
           "name": "s5.blend",
           "type": "blend",
-          "size": "21.5 MB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "21.5 MB"
         },
         {
           "name": "cổng số 5.mp4",
           "type": "video",
-          "size": "29.4 MB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "29.4 MB"
         },
         {
           "name": "Screenshot 2026-12-22 214603.png",
           "type": "image",
-          "size": "211 KB",
-          "fileId": null,
-          "previewUrl": null,
-          "status": "listed_from_screenshot_not_directly_linked"
+          "size": "211 KB"
         }
       ],
       "images": [],
       "videos": [],
       "models3D": [],
-      "status": "folder_link_ready_individual_file_ids_pending_glb_pending"
+      "status": "folder_verified_file_ids_pending_glb_pending"
     }
   }
 }
