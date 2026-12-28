@@ -304,6 +304,7 @@ function renderMap(features) {
           Loại cơ sở: ${escapeHtml(cs?.name || "")}<br>
           ${escapeHtml(p.DiaChi || "")}
           ${renderPopupGallery(placeMa)}
+          ${renderPopupGateVideo(placeMa)}
           <div class="place-popup-actions">
             <button onclick="showDetail('${escapeJsString(p.Ma)}')">🔍 Xem chi tiết</button>
             <button onclick="showRoute(${lat}, ${lng})">🧭 Chỉ đường</button>
@@ -491,6 +492,38 @@ function getDriveImageUrl(image) {
   return /^https:\/\//i.test(String(raw)) ? safeUrl(raw) : '';
 }
 
+
+
+function renderPopupGateVideo(ma) {
+  const loc = mediaData?.locations?.[String(ma)];
+  if (!loc) return '';
+  const videos = (Array.isArray(loc.videos) ? loc.videos : []).filter(video => video.previewUrl);
+  const videoFiles = (loc.files || []).filter(file => file.type === 'video');
+  const list = videos.length ? videos : videoFiles.map(file => ({
+    name: file.name || 'Video cổng',
+    previewUrl: file.previewUrl || (file.fileId ? `https://drive.google.com/file/d/${file.fileId}/preview` : ''),
+    openUrl: file.openUrl || (file.fileId ? `https://drive.google.com/file/d/${file.fileId}/view` : '')
+  })).filter(video => video.previewUrl);
+  if (!list.length) return '';
+  const panelId = `popup-gate-video-${String(ma).replace(/[^A-Za-z0-9_-]/g, '')}`;
+  return `<div class="popup-gate-video-action">
+    <button type="button" class="popup-gate-video-button" onclick="togglePopupGateVideo('${escapeJsString(ma)}')">🎬 Xem video cổng</button>
+    <div class="popup-gate-video-panel" id="${escapeHtml(panelId)}" hidden>
+      ${list.map((video, index) => `<div class="popup-gate-video-item"><strong>${escapeHtml(video.name || `Video cổng ${index + 1}`)}</strong><iframe loading="lazy" src="${safeUrl(video.previewUrl)}" allow="autoplay; encrypted-media" allowfullscreen title="${escapeHtml(video.name || 'Video cổng')}"></iframe>${video.openUrl ? `<a href="${safeUrl(video.openUrl)}" target="_blank" rel="noopener noreferrer">Mở video trên Google Drive</a>` : ''}</div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function togglePopupGateVideo(ma) {
+  const safeMa = String(ma).replace(/[^A-Za-z0-9_-]/g, '');
+  const panel = document.getElementById(`popup-gate-video-${safeMa}`);
+  if (!panel) return;
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) {
+    const popup = panel.closest('.leaflet-popup-content');
+    if (popup) popup.scrollTop = popup.scrollHeight;
+  }
+}
 
 function renderPopupGallery(ma) {
   const loc = mediaData?.locations?.[String(ma)];
@@ -1205,6 +1238,7 @@ function safeUrl(value) {
 window.showDetail = showDetail;
 window.openMediaSlideshow = openMediaSlideshow;
 window.toggleGateVideo = toggleGateVideo;
+window.togglePopupGateVideo = togglePopupGateVideo;
 window.toggle3DViewer = toggle3DViewer;
 window.showRoute = showRoute;
 window.clearRoute = clearRoute;
