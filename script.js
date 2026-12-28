@@ -347,15 +347,32 @@ function selectPlace(ma) {
   document.querySelectorAll('#placeList li').forEach(li => {
     li.classList.toggle('is-selected', li.dataset.ma === selectedPlaceMa);
   });
+
   const feature = getFeatureByMa(selectedPlaceMa);
   if (!feature) return;
   const coords = [...feature.geometry.coordinates].reverse();
-  map.setView(coords, Math.max(map.getZoom(), 16), { animate: true });
   const marker = markerLayersByMa.get(selectedPlaceMa);
-  if (marker) {
-    marker.setZIndexOffset(1000);
-    marker.openPopup();
-  }
+  const targetZoom = Math.max(map.getZoom(), 16);
+
+  // Bay đến địa danh, sau đó dịch bản đồ sang phải một nửa bề rộng sidebar
+  // để marker/popup nằm giữa vùng bản đồ thực sự nhìn thấy, không bị sidebar che.
+  map.flyTo(coords, targetZoom, { animate: true, duration: 0.8 });
+  map.once('moveend', () => {
+    const sidebar = document.getElementById('sidebar');
+    const sidebarVisible = sidebar && !sidebar.classList.contains('hidden');
+    const sidebarWidth = sidebarVisible ? sidebar.getBoundingClientRect().width : 0;
+    const mapWidth = map.getSize().x;
+    const horizontalOffset = sidebarWidth > 0 && sidebarWidth < mapWidth
+      ? Math.round(sidebarWidth / 2)
+      : 0;
+
+    if (horizontalOffset) map.panBy([horizontalOffset, 0], { animate: true, duration: 0.35 });
+    if (marker) {
+      marker.setZIndexOffset(1000);
+      // Mở popup sau khi bản đồ đã được căn lại để popup không nằm dưới sidebar.
+      window.setTimeout(() => marker.openPopup(), horizontalOffset ? 380 : 0);
+    }
+  });
 }
 
 function showDetail(ma) {
