@@ -362,9 +362,13 @@ function selectPlace(ma) {
     const sidebarVisible = sidebar && !sidebar.classList.contains('hidden');
     const sidebarWidth = sidebarVisible ? sidebar.getBoundingClientRect().width : 0;
     const mapWidth = map.getSize().x;
-    const horizontalOffset = sidebarWidth > 0 && sidebarWidth < mapWidth
-      ? Math.round(sidebarWidth / 2)
+    // Dịch nội dung bản đồ sang phải thêm một khoảng an toàn để popup
+    // không sát mép sidebar và marker nằm gần trung tâm vùng bản đồ nhìn thấy.
+    // Phần bù 90px giúp popup rộng không bị chạm/cắt ở mép trái.
+    const desiredOffset = sidebarWidth > 0 && sidebarWidth < mapWidth
+      ? Math.round(sidebarWidth / 2 + 90)
       : 0;
+    const horizontalOffset = Math.min(desiredOffset, Math.round(mapWidth * 0.45));
 
     if (horizontalOffset) map.panBy([horizontalOffset, 0], { animate: true, duration: 0.35 });
     if (marker) {
