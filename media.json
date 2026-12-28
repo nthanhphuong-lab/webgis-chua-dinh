@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "version": "1.5",
+    "version": "1.6",
     "visibility": "public_requested_verify_permissions",
     "driveRootId": "1nLmSHTRDZshwekEt4X09tAI2byiIF-ne",
     "driveRootUrl": "https://drive.google.com/drive/folders/1nLmSHTRDZshwekEt4X09tAI2byiIF-ne",
-    "note": "V3.5.6 supports Drive share links in images[] for thumbnail gallery/slideshow and on-demand gate video button. Add images by pasting each Google Drive file share URL."
+    "note": "V3.5.9: H01-H05 image/video share links populated. Image URLs are Google Drive share links; video uses Drive preview iframe. Public access permissions must be verified."
   },
   "locations": {
     "H01": {
@@ -80,18 +80,37 @@
         {
           "name": "cổng số 2.mp4",
           "type": "video",
-          "size": "14.6 MB"
+          "size": "14.6 MB",
+          "fileId": "1vrSDDsxb3hl4fo15v3gYLAA9HCxpSRcr",
+          "previewUrl": "https://drive.google.com/file/d/1vrSDDsxb3hl4fo15v3gYLAA9HCxpSRcr/preview",
+          "openUrl": "https://drive.google.com/file/d/1vrSDDsxb3hl4fo15v3gYLAA9HCxpSRcr/view",
+          "status": "link_received_public_access_not_yet_verified"
         },
         {
-          "name": "Screenshot 2026-12-22 211754.png",
+          "name": "Ảnh đại diện cổng số 2.png",
           "type": "image",
-          "size": "246 KB"
+          "size": "246 KB",
+          "fileId": "1-TUlYO4u4hgSxwD9OdPFu01zSiKCem_B",
+          "previewUrl": "https://drive.google.com/uc?export=view&id=1-TUlYO4u4hgSxwD9OdPFu01zSiKCem_B",
+          "openUrl": "https://drive.google.com/file/d/1-TUlYO4u4hgSxwD9OdPFu01zSiKCem_B/view",
+          "status": "link_received_public_access_not_yet_verified"
         }
       ],
-      "images": [],
-      "videos": [],
+      "images": [
+        {
+          "name": "Ảnh đại diện cổng số 2",
+          "url": "https://drive.google.com/file/d/1-TUlYO4u4hgSxwD9OdPFu01zSiKCem_B/view"
+        }
+      ],
+      "videos": [
+        {
+          "name": "cổng số 2.mp4",
+          "previewUrl": "https://drive.google.com/file/d/1vrSDDsxb3hl4fo15v3gYLAA9HCxpSRcr/preview",
+          "openUrl": "https://drive.google.com/file/d/1vrSDDsxb3hl4fo15v3gYLAA9HCxpSRcr/view"
+        }
+      ],
       "models3D": [],
-      "status": "folder_verified_file_ids_pending_glb_pending"
+      "status": "H02_image_and_gate_video_links_received_public_access_unverified"
     },
     "H03": {
       "displayName": "Thiên Hậu Thánh Mẫu",
@@ -107,18 +126,37 @@
         {
           "name": "cổng số 3.mp4",
           "type": "video",
-          "size": "19.8 MB"
+          "size": "19.8 MB",
+          "fileId": "1D5grvz30xyr-lFzxzpJ0-3NdgH8B0hqJ",
+          "previewUrl": "https://drive.google.com/file/d/1D5grvz30xyr-lFzxzpJ0-3NdgH8B0hqJ/preview",
+          "openUrl": "https://drive.google.com/file/d/1D5grvz30xyr-lFzxzpJ0-3NdgH8B0hqJ/view",
+          "status": "link_received_public_access_not_yet_verified"
         },
         {
-          "name": "Screenshot 2026-12-22 213628.png",
+          "name": "Ảnh đại diện cổng số 3.png",
           "type": "image",
-          "size": "221 KB"
+          "size": "221 KB",
+          "fileId": "1TlakF1eAJcvqa-Fy-61daTPHQZCOvjDe",
+          "previewUrl": "https://drive.google.com/uc?export=view&id=1TlakF1eAJcvqa-Fy-61daTPHQZCOvjDe",
+          "openUrl": "https://drive.google.com/file/d/1TlakF1eAJcvqa-Fy-61daTPHQZCOvjDe/view",
+          "status": "link_received_public_access_not_yet_verified"
         }
       ],
-      "images": [],
-      "videos": [],
+      "images": [
+        {
+          "name": "Ảnh đại diện cổng số 3",
+          "url": "https://drive.google.com/file/d/1TlakF1eAJcvqa-Fy-61daTPHQZCOvjDe/view"
+        }
+      ],
+      "videos": [
+        {
+          "name": "cổng số 3.mp4",
+          "previewUrl": "https://drive.google.com/file/d/1D5grvz30xyr-lFzxzpJ0-3NdgH8B0hqJ/preview",
+          "openUrl": "https://drive.google.com/file/d/1D5grvz30xyr-lFzxzpJ0-3NdgH8B0hqJ/view"
+        }
+      ],
       "models3D": [],
-      "status": "folder_verified_file_ids_pending_glb_pending"
+      "status": "H03_image_and_gate_video_links_received_public_access_unverified"
     },
     "H04": {
       "displayName": "Miếu Bà Mã Châu",
@@ -134,18 +172,37 @@
         {
           "name": "cổng số 4.mp4",
           "type": "video",
-          "size": "13.9 MB"
+          "size": "13.9 MB",
+          "fileId": "1sM-EwsClxgcK3rDXqIwhCwIga2EK3gti",
+          "previewUrl": "https://drive.google.com/file/d/1sM-EwsClxgcK3rDXqIwhCwIga2EK3gti/preview",
+          "openUrl": "https://drive.google.com/file/d/1sM-EwsClxgcK3rDXqIwhCwIga2EK3gti/view",
+          "status": "link_received_public_access_not_yet_verified"
         },
         {
-          "name": "Screenshot 2026-12-22 212239.png",
+          "name": "Ảnh đại diện cổng số 4.png",
           "type": "image",
-          "size": "451 KB"
+          "size": "451 KB",
+          "fileId": "1_3qmT7giUHuaRYCuANnVPOWMtc02csir",
+          "previewUrl": "https://drive.google.com/uc?export=view&id=1_3qmT7giUHuaRYCuANnVPOWMtc02csir",
+          "openUrl": "https://drive.google.com/file/d/1_3qmT7giUHuaRYCuANnVPOWMtc02csir/view",
+          "status": "link_received_public_access_not_yet_verified"
         }
       ],
-      "images": [],
-      "videos": [],
+      "images": [
+        {
+          "name": "Ảnh đại diện cổng số 4",
+          "url": "https://drive.google.com/file/d/1_3qmT7giUHuaRYCuANnVPOWMtc02csir/view"
+        }
+      ],
+      "videos": [
+        {
+          "name": "cổng số 4.mp4",
+          "previewUrl": "https://drive.google.com/file/d/1sM-EwsClxgcK3rDXqIwhCwIga2EK3gti/preview",
+          "openUrl": "https://drive.google.com/file/d/1sM-EwsClxgcK3rDXqIwhCwIga2EK3gti/view"
+        }
+      ],
       "models3D": [],
-      "status": "folder_verified_file_ids_pending_glb_pending"
+      "status": "H04_image_and_gate_video_links_received_public_access_unverified"
     },
     "H05": {
       "displayName": "Vệ Thủy Miếu",
@@ -161,18 +218,37 @@
         {
           "name": "cổng số 5.mp4",
           "type": "video",
-          "size": "29.4 MB"
+          "size": "29.4 MB",
+          "fileId": "1uk5hAyHt-ydDbgIRDInzNFiebzJCSv0a",
+          "previewUrl": "https://drive.google.com/file/d/1uk5hAyHt-ydDbgIRDInzNFiebzJCSv0a/preview",
+          "openUrl": "https://drive.google.com/file/d/1uk5hAyHt-ydDbgIRDInzNFiebzJCSv0a/view",
+          "status": "link_received_public_access_not_yet_verified"
         },
         {
-          "name": "Screenshot 2026-12-22 214603.png",
+          "name": "Ảnh đại diện cổng số 5.png",
           "type": "image",
-          "size": "211 KB"
+          "size": "211 KB",
+          "fileId": "1zS9erD_VZPZwKXejsRgzf8xjVEQotX0u",
+          "previewUrl": "https://drive.google.com/uc?export=view&id=1zS9erD_VZPZwKXejsRgzf8xjVEQotX0u",
+          "openUrl": "https://drive.google.com/file/d/1zS9erD_VZPZwKXejsRgzf8xjVEQotX0u/view",
+          "status": "link_received_public_access_not_yet_verified"
         }
       ],
-      "images": [],
-      "videos": [],
+      "images": [
+        {
+          "name": "Ảnh đại diện cổng số 5",
+          "url": "https://drive.google.com/file/d/1zS9erD_VZPZwKXejsRgzf8xjVEQotX0u/view"
+        }
+      ],
+      "videos": [
+        {
+          "name": "cổng số 5.mp4",
+          "previewUrl": "https://drive.google.com/file/d/1uk5hAyHt-ydDbgIRDInzNFiebzJCSv0a/preview",
+          "openUrl": "https://drive.google.com/file/d/1uk5hAyHt-ydDbgIRDInzNFiebzJCSv0a/view"
+        }
+      ],
       "models3D": [],
-      "status": "folder_verified_file_ids_pending_glb_pending"
+      "status": "H05_image_and_gate_video_links_received_public_access_unverified"
     }
   }
 }
