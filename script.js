@@ -294,24 +294,30 @@ function renderMap(features) {
         });
       });
 
+      const placeMa = String(p.Ma ?? '');
       layer.bindPopup(`
-        <b>${escapeHtml(p.TenDanhSach || "Không tên")}</b><br>
-        Loại thần: ${escapeHtml(loaiName)}<br>
-        Tộc: ${escapeHtml(tocName)}<br>
-        Phường/Xã: ${escapeHtml(pxName)}<br>
-        Loại cơ sở: ${escapeHtml(cs?.name || "")}<br>
-        ${escapeHtml(p.DiaChi || "")}<br><br>
-
-        <button onclick="showDetail('${escapeJsString(p.Ma)}')">
-          🔍 Xem chi tiết
-        </button>
-        <button onclick="showRoute(${lat}, ${lng})">
-          🧭 Chỉ đường
-        </button>
-        <button onclick="addFeatureToTour('${escapeJsString(p.Ma)}')">
-          ➕ Thêm vào tour
-        </button>
-      `);
+        <div class="place-popup-content">
+          <b>${escapeHtml(p.TenDanhSach || "Không tên")}</b><br>
+          Loại thần: ${escapeHtml(loaiName)}<br>
+          Tộc: ${escapeHtml(tocName)}<br>
+          Phường/Xã: ${escapeHtml(pxName)}<br>
+          Loại cơ sở: ${escapeHtml(cs?.name || "")}<br>
+          ${escapeHtml(p.DiaChi || "")}
+          ${renderPopupGallery(placeMa)}
+          <div class="place-popup-actions">
+            <button onclick="showDetail('${escapeJsString(p.Ma)}')">🔍 Xem chi tiết</button>
+            <button onclick="showRoute(${lat}, ${lng})">🧭 Chỉ đường</button>
+            <button onclick="addFeatureToTour('${escapeJsString(p.Ma)}')">➕ Thêm vào tour</button>
+          </div>
+        </div>
+      `, {
+        maxWidth: 370,
+        minWidth: 250,
+        autoPan: true,
+        // Chừa vùng sidebar bên trái để popup không bị che khi mở.
+        autoPanPaddingTopLeft: [Math.min(350, Math.round(window.innerWidth * 0.34)), 35],
+        autoPanPaddingBottomRight: [24, 35]
+      });
     }
   }).addTo(map);
 
@@ -460,38 +466,122 @@ function showDetail(ma) {
 
 
 /* =========================================================
-   V3.5 — THƯ VIỆN TƯ LIỆU GOOGLE DRIVE
-   Giai đoạn 1: hiển thị danh mục và mở thư mục Drive.
-   Nhúng file trực tiếp/3D sẽ bật khi có File ID và GLB URL.
+   V3.5.6 — THƯ VIỆN ẢNH + VIDEO CỔNG
+   Quản lý ảnh bằng cách dán link chia sẻ Google Drive vào media.json.
    ========================================================= */
+function extractDriveFileId(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  const patterns = [
+    /drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i,
+    /drive\.google\.com\/open\?id=([A-Za-z0-9_-]+)/i,
+    /[?&]id=([A-Za-z0-9_-]+)/i
+  ];
+  for (const pattern of patterns) {
+    const match = raw.match(pattern);
+    if (match) return match[1];
+  }
+  return /^[A-Za-z0-9_-]{15,}$/.test(raw) ? raw : '';
+}
+
+function getDriveImageUrl(image) {
+  const raw = image?.url || image?.shareUrl || image?.previewUrl || image?.fileId || '';
+  const id = extractDriveFileId(raw);
+  if (id) return `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`;
+  return /^https:\/\//i.test(String(raw)) ? safeUrl(raw) : '';
+}
+
+
+function renderPopupGallery(ma) {
+  const loc = mediaData?.locations?.[String(ma)];
+  const images = Array.isArray(loc?.images) ? loc.images.filter(image => getDriveImageUrl(image)) : [];
+  if (!images.length) return '';
+  const shown = images.slice(0, 3);
+  return `<div class="place-popup-gallery" aria-label="Ảnh đại diện di tích">
+    ${shown.map((image, index) => `<button type="button" class="place-popup-image" onclick="openMediaSlideshow('${escapeJsString(ma)}',${index})" title="${escapeHtml(image.name || `Ảnh ${index + 1}`)}"><img loading="lazy" src="${safeUrl(getDriveImageUrl(image))}" alt="${escapeHtml(image.name || `Ảnh di tích ${index + 1}`)}"></button>`).join('')}
+    ${images.length > 3 ? `<span class="place-popup-more">+${images.length - 3}</span>` : ''}
+  </div>`;
+}
+
 function renderMediaSection(ma) {
   const loc = mediaData?.locations?.[String(ma)];
-  if (!loc) return "";
+  if (!loc) return '';
 
-  const folderUrl = /^https:\/\/drive\.google\.com\/drive\/folders\/[A-Za-z0-9_-]+$/i.test(String(loc.driveFolderUrl || ""))
-    ? loc.driveFolderUrl : "";
+  const folderUrl = /^https:\/\/drive\.google\.com\/drive\/folders\/[A-Za-z0-9_-]+$/i.test(String(loc.driveFolderUrl || ''))
+    ? loc.driveFolderUrl : '';
+  const images = Array.isArray(loc.images) ? loc.images.filter(image => getDriveImageUrl(image)) : [];
+  const videos = (Array.isArray(loc.videos) ? loc.videos : []).filter(video => video.previewUrl);
+  const videoFiles = (loc.files || []).filter(file => file.type === 'video');
+  const videoList = videos.length ? videos : videoFiles.map(file => ({
+    name: file.name || 'Video cổng', previewUrl: file.previewUrl || (file.fileId ? `https://drive.google.com/file/d/${file.fileId}/preview` : ''),
+    openUrl: file.openUrl || (file.fileId ? `https://drive.google.com/file/d/${file.fileId}/view` : '')
+  })).filter(video => video.previewUrl);
 
-  // Tạm thời chỉ hiển thị video khảo sát; không hiển thị ảnh tĩnh hoặc mô hình GLB.
-  const videos = (loc.videos || []).filter(video => video.previewUrl);
-  const videoRows = (loc.files || []).filter(file => file.type === "video").map(file => {
-    const link = file.openUrl
-      ? `<a href="${safeUrl(file.openUrl)}" target="_blank" rel="noopener noreferrer">Mở video</a>` : "";
-    return `<li class="media-file-row"><span>🎬 <b>${escapeHtml(file.name || "Video khảo sát")}</b></span><small>Video khảo sát${file.size ? " · " + escapeHtml(file.size) : ""} ${link}</small></li>`;
-  }).join("");
+  const galleryHtml = images.length ? `
+    <h4 class="media-subtitle">📷 Ảnh đại diện di tích</h4>
+    <div class="media-gallery" aria-label="Thư viện ảnh di tích">
+      ${images.map((image, index) => `<button type="button" class="media-thumb" onclick="openMediaSlideshow('${escapeJsString(ma)}',${index})" aria-label="Xem ảnh ${index + 1}"><img loading="lazy" src="${safeUrl(getDriveImageUrl(image))}" alt="${escapeHtml(image.name || `Ảnh di tích ${index + 1}`)}"><span>${escapeHtml(image.name || `Ảnh ${index + 1}`)}</span></button>`).join('')}
+    </div>` : '<p class="media-status">Chưa có ảnh đại diện. Có thể bổ sung bằng cách dán link ảnh vào media.json.</p>';
+
+  const videoHtml = videoList.length ? `
+    <div class="media-video-action">
+      <button type="button" class="media-watch-button" onclick="toggleGateVideo('${escapeJsString(ma)}')">🎬 Xem video cổng (${videoList.length})</button>
+      <div class="media-video-panel" id="media-video-panel-${escapeHtml(ma)}" hidden>
+        ${videoList.map((video, index) => `<div class="media-video"><h4>${escapeHtml(video.name || `Video cổng ${index + 1}`)}</h4><iframe loading="lazy" src="${safeUrl(video.previewUrl)}" allow="autoplay; encrypted-media" allowfullscreen title="${escapeHtml(video.name || 'Video cổng')}"></iframe>${video.openUrl ? `<p><a href="${safeUrl(video.openUrl)}" target="_blank" rel="noopener noreferrer">Mở video trên Google Drive</a></p>` : ''}</div>`).join('')}
+      </div>
+    </div>` : '<p class="media-status">Địa danh này chưa có video cổng.</p>';
 
   return `
     <section class="webgis-media-section">
-      <h3>🎬 Video khảo sát di tích</h3>
-      <p class="media-intro">Hiện tại WebGIS chỉ trình chiếu video khảo sát. Chức năng xem ảnh và mô hình 3D trực tiếp tạm thời được ẩn.</p>
-      ${videoRows ? `<ul class="media-file-list">${videoRows}</ul>` : ""}
-      <div class="media-embed-list">
-        ${videos.map(video => `<div class="media-video"><h4>🎬 ${escapeHtml(video.name || "Video khảo sát")}</h4><iframe loading="lazy" src="${safeUrl(video.previewUrl)}" allow="autoplay; encrypted-media" allowfullscreen title="${escapeHtml(video.name || "Video khảo sát")}"></iframe><p><a href="${safeUrl(video.openUrl || video.previewUrl)}" target="_blank" rel="noopener noreferrer">Mở video trên Google Drive</a></p></div>`).join("")}
-      </div>
-      ${!videos.length && !videoRows ? `<p>Chưa có video khảo sát cho địa danh này.</p>` : ""}
-      <div class="media-actions">
-        ${folderUrl ? `<a class="media-drive-button" href="${folderUrl}" target="_blank" rel="noopener noreferrer">📂 Mở thư mục tư liệu Google Drive</a>` : ""}
-      </div>
+      <h3>📚 Tư liệu hình ảnh và video</h3>
+      <p class="media-intro">Chọn ảnh thu nhỏ để xem trình chiếu; nhấn nút video để xem phim khảo sát cổng (nếu có).</p>
+      ${galleryHtml}
+      ${videoHtml}
+      <div class="media-actions">${folderUrl ? `<a class="media-drive-button" href="${safeUrl(folderUrl)}" target="_blank" rel="noopener noreferrer">📂 Mở thư mục tư liệu Google Drive</a>` : ''}</div>
     </section>`;
+}
+
+function openMediaSlideshow(ma, startIndex = 0) {
+  const loc = mediaData?.locations?.[String(ma)];
+  const images = Array.isArray(loc?.images) ? loc.images.filter(image => getDriveImageUrl(image)) : [];
+  if (!images.length) return;
+  let index = Math.max(0, Math.min(Number(startIndex) || 0, images.length - 1));
+  const old = document.getElementById('media-lightbox');
+  if (old) old.remove();
+  const overlay = document.createElement('div');
+  overlay.id = 'media-lightbox';
+  overlay.className = 'media-lightbox';
+  overlay.innerHTML = `<button class="media-lightbox-close" type="button" aria-label="Đóng">×</button><button class="media-lightbox-prev" type="button" aria-label="Ảnh trước">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="media-lightbox-next" type="button" aria-label="Ảnh tiếp">›</button><div class="media-lightbox-count"></div>`;
+  document.body.appendChild(overlay);
+  const img = overlay.querySelector('img');
+  const caption = overlay.querySelector('figcaption');
+  const count = overlay.querySelector('.media-lightbox-count');
+  const render = () => {
+    const item = images[index];
+    img.src = getDriveImageUrl(item);
+    img.alt = item.name || `Ảnh ${index + 1}`;
+    caption.textContent = item.name || `Ảnh ${index + 1}`;
+    count.textContent = `${index + 1} / ${images.length}`;
+  };
+  overlay.querySelector('.media-lightbox-close').onclick = () => overlay.remove();
+  overlay.querySelector('.media-lightbox-prev').onclick = () => { index = (index - 1 + images.length) % images.length; render(); };
+  overlay.querySelector('.media-lightbox-next').onclick = () => { index = (index + 1) % images.length; render(); };
+  overlay.addEventListener('click', event => { if (event.target === overlay) overlay.remove(); });
+  const onKey = event => {
+    if (!document.getElementById('media-lightbox')) { document.removeEventListener('keydown', onKey); return; }
+    if (event.key === 'Escape') overlay.remove();
+    if (event.key === 'ArrowLeft') overlay.querySelector('.media-lightbox-prev').click();
+    if (event.key === 'ArrowRight') overlay.querySelector('.media-lightbox-next').click();
+  };
+  document.addEventListener('keydown', onKey);
+  render();
+}
+
+function toggleGateVideo(ma) {
+  const panel = document.getElementById(`media-video-panel-${ma}`);
+  if (!panel) return;
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function showModal(html) {
@@ -1113,6 +1203,8 @@ function safeUrl(value) {
 }
 
 window.showDetail = showDetail;
+window.openMediaSlideshow = openMediaSlideshow;
+window.toggleGateVideo = toggleGateVideo;
 window.toggle3DViewer = toggle3DViewer;
 window.showRoute = showRoute;
 window.clearRoute = clearRoute;

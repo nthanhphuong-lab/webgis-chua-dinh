@@ -610,3 +610,69 @@ body {
 .media-video h4 { margin: 8px 0; }
 
 
+
+
+/* V3.5.3 FIX: highlight selected place in sidebar list */
+#placeList li.place-list-item {
+  display: block;
+  padding: 9px 8px;
+  margin: 2px 0;
+  border-bottom: 1px solid #e5e7eb;
+  border-left: 4px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+#placeList li.place-list-item:hover {
+  background: #f3f6fa;
+}
+#placeList li.place-list-item.is-selected {
+  background: #dbeafe;
+  border-left-color: #2563eb;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+
+/* V3.5.6: thumbnail gallery, slideshow and on-demand gate video */
+.media-subtitle { margin: 14px 0 8px; color: #234765; }
+.media-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 10px 0 16px; }
+.media-thumb { min-width: 0; padding: 5px; border: 1px solid #d8e2ec; border-radius: 8px; background: #fff; cursor: pointer; text-align: left; }
+.media-thumb:hover { border-color: #2878bd; box-shadow: 0 2px 8px #17466a22; }
+.media-thumb img { display: block; width: 100%; height: 92px; object-fit: cover; border-radius: 5px; background: #e8edf2; }
+.media-thumb span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 5px 2px 1px; font-size: 12px; color: #34495e; }
+.media-watch-button { border: 0; border-radius: 7px; padding: 10px 14px; background: #1769aa; color: #fff; font-weight: 700; cursor: pointer; }
+.media-watch-button:hover { background: #105486; }
+.media-video-panel { margin-top: 12px; }
+.media-video-panel[hidden] { display: none; }
+.media-lightbox { position: fixed; inset: 0; z-index: 10050; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 56px 64px; background: rgba(8,15,24,.92); }
+.media-lightbox figure { display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: min(1100px, 82vw); max-height: 86vh; margin: 0; }
+.media-lightbox img { display: block; max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 5px; }
+.media-lightbox figcaption, .media-lightbox-count { color: #fff; text-align: center; margin-top: 9px; }
+.media-lightbox button { color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 50%; width: 44px; height: 44px; font-size: 30px; line-height: 1; cursor: pointer; }
+.media-lightbox .media-lightbox-close { position: absolute; top: 16px; right: 20px; }
+.media-lightbox .media-lightbox-prev, .media-lightbox .media-lightbox-next { flex: 0 0 44px; }
+.media-lightbox-count { position: absolute; bottom: 14px; left: 0; right: 0; font-size: 13px; }
+@media(max-width:600px) {
+  .media-gallery { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
+  .media-thumb img { height: 72px; }
+  .media-lightbox { padding: 60px 8px; gap: 5px; }
+  .media-lightbox figure { max-width: calc(100vw - 110px); }
+  .media-lightbox .media-lightbox-prev, .media-lightbox .media-lightbox-next { width: 36px; height: 36px; flex-basis: 36px; font-size: 24px; }
+}
+
+
+/* V3.5.7 — Ảnh đại diện ngay trong popup khi chọn di tích */
+.place-popup-content { max-width: 350px; }
+.place-popup-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 9px 0 8px; }
+.place-popup-image { display: block; min-width: 0; height: 76px; padding: 2px; overflow: hidden; border: 1px solid #d7e0e8; border-radius: 6px; background: #f7f9fb; cursor: pointer; }
+.place-popup-image:hover { border-color: #2878bd; }
+.place-popup-image img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.place-popup-more { display: flex; align-items: center; justify-content: center; color: #245b85; font-weight: 600; font-size: 13px; }
+.place-popup-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.place-popup-actions button { margin: 0 2px 2px 0; }
+.leaflet-popup-content { max-width: min(350px, calc(100vw - 380px)); }
+@media (max-width: 600px) {
+  .leaflet-popup-content { max-width: min(300px, calc(100vw - 42px)); }
+  .place-popup-image { height: 68px; }
+}

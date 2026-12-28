@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "version": "1.4",
+    "version": "1.5",
     "visibility": "public_requested_verify_permissions",
     "driveRootId": "1nLmSHTRDZshwekEt4X09tAI2byiIF-ne",
     "driveRootUrl": "https://drive.google.com/drive/folders/1nLmSHTRDZshwekEt4X09tAI2byiIF-ne",
-    "note": "H01 GLB, image and video file links received. GLB viewer uses model-viewer; Google Drive public access and browser loading must be tested."
+    "note": "V3.5.6 supports Drive share links in images[] for thumbnail gallery/slideshow and on-demand gate video button. Add images by pasting each Google Drive file share URL."
   },
   "locations": {
     "H01": {
@@ -43,16 +43,13 @@
       ],
       "images": [
         {
-          "name": "Screenshot 2026-12-22 224412.png",
-          "fileId": "1xSwPFGOdO9rQhYNXVe9tMlbuFpQVKR-C",
-          "previewUrl": "https://drive.google.com/uc?export=view&id=1xSwPFGOdO9rQhYNXVe9tMlbuFpQVKR-C",
-          "openUrl": "https://drive.google.com/file/d/1xSwPFGOdO9rQhYNXVe9tMlbuFpQVKR-C/view"
+          "name": "Ảnh khảo sát cổng chính",
+          "url": "https://drive.google.com/file/d/1xSwPFGOdO9rQhYNXVe9tMlbuFpQVKR-C/view"
         }
       ],
       "videos": [
         {
           "name": "cổng số 1.mp4",
-          "fileId": "1WXIPnc2PoF4Ri3XoKVu80ECX3YW7o3hQ",
           "previewUrl": "https://drive.google.com/file/d/1WXIPnc2PoF4Ri3XoKVu80ECX3YW7o3hQ/preview",
           "openUrl": "https://drive.google.com/file/d/1WXIPnc2PoF4Ri3XoKVu80ECX3YW7o3hQ/view"
         }
