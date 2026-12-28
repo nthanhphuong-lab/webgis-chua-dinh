@@ -610,8 +610,3 @@ body {
 .media-video h4 { margin: 8px 0; }
 
 
-/* Trình xem mô hình 3D GLB trong hồ sơ di tích */
-.media-3d-viewer-wrap { margin: 16px 0; padding: 12px; border: 1px solid #d8dee8; border-radius: 12px; background: #f8fafc; }
-.media-3d-viewer-wrap model-viewer { display: block; width: 100%; height: min(62vh, 520px); min-height: 300px; background: #eef2f7; border-radius: 8px; }
-.media-3d-poster { display: grid; place-items: center; height: 100%; padding: 20px; color: #475569; text-align: center; }
-.media-3d-help { color: #475569; font-size: .9rem; margin: 8px 0; }
